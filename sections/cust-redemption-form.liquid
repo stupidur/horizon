@@ -1,0 +1,93 @@
+{{ 'cust-redemption-form.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cust-redemption-form.js' | asset_url }}" defer="defer"></script>
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div class="section section--page-width color-{{ section.settings.color_scheme }}">
+  <redemption-form
+    class="redemption-form"
+    style="--form-width: {{ section.settings.form_width }}px; --form-padding-top: {{ section.settings.padding_top }}px; --form-padding-bottom: {{ section.settings.padding_bottom }}px;"
+    data-endpoint="{{ section.settings.endpoint | escape }}"
+    data-success="{{ section.settings.success_message | escape }}"
+    data-error="{{ section.settings.error_message | escape }}"
+    data-submitting="{{ section.settings.submitting_label | escape }}"
+  >
+    {% if section.settings.heading != blank %}<h2>{{ section.settings.heading | escape }}</h2>{% endif %}
+    {% if section.settings.description != blank %}<div class="rte redemption-form__intro">{{ section.settings.description }}</div>{% endif %}
+    {% if request.design_mode and section.settings.endpoint == blank %}
+      <p>請在此區塊設定 Google Apps Script Web App 的 /exec 網址。</p>
+    {% endif %}
+    <form class="redemption-form__form">
+      <input type="hidden" name="campaign" value="{{ section.settings.campaign | escape }}">
+      <input type="hidden" name="sample" value="{{ section.settings.sample | escape }}">
+      <div class="redemption-form__grid">
+        {% assign field_names = 'name,phone,email,postal_code,city,district,address' | split: ',' %}
+        {% assign field_labels = '收件人姓名,手機號碼,電子郵件,郵遞區號,縣市,鄉鎮市區,詳細地址' | split: ',' %}
+        {% assign field_autocomplete = 'name,tel,email,postal-code,address-level1,address-level2,street-address' | split: ',' %}
+        {% for field in field_names %}
+          <div class="redemption-form__field{% if field == 'address' or field == 'email' %} redemption-form__field--wide{% endif %}">
+            <label for="Redemption-{{ section.id }}-{{ field }}">{{ field_labels[forloop.index0] }} <span aria-hidden="true">*</span></label>
+            <input
+              id="Redemption-{{ section.id }}-{{ field }}"
+              name="{{ field }}"
+              type="{% if field == 'email' %}email{% elsif field == 'phone' %}tel{% else %}text{% endif %}"
+              autocomplete="{{ field_autocomplete[forloop.index0] }}"
+              {% if field == 'email' %}
+                pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                autocapitalize="off"
+                spellcheck="false"
+                title="請輸入有效的電子郵件地址，例如 sample@example.com。"
+              {% endif %}
+              {% if field == 'phone' %}pattern="[+]?[0-9 ()\-]{8,25}" maxlength="25"{% elsif field == 'postal_code' %}inputmode="numeric" pattern="[0-9]{3,6}" maxlength="6"{% elsif field == 'address' %}maxlength="300"{% elsif field == 'email' %}maxlength="254"{% else %}maxlength="80"{% endif %}
+              required
+            >
+          </div>
+        {% endfor %}
+      </div>
+      <div class="redemption-form__trap" aria-hidden="true" inert>
+        <label for="Redemption-{{ section.id }}-website">Website</label>
+        <input id="Redemption-{{ section.id }}-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <label class="redemption-form__checkbox" for="Redemption-{{ section.id }}-privacy">
+        <input id="Redemption-{{ section.id }}-privacy" type="checkbox" name="privacy_consent" value="yes" required>
+        <span>{{ section.settings.consent_label | escape }}{% if section.settings.privacy_url != blank %} <a href="{{ section.settings.privacy_url | escape }}" target="_blank" rel="noopener">隱私權政策（另開視窗）</a>{% endif %}</span>
+      </label>
+      {% if section.settings.show_marketing %}
+        <label class="redemption-form__checkbox" for="Redemption-{{ section.id }}-marketing">
+          <input id="Redemption-{{ section.id }}-marketing" type="checkbox" name="marketing_consent" value="yes">
+          <span>{{ section.settings.marketing_label | escape }}</span>
+        </label>
+      {% endif %}
+      <button class="button redemption-form__submit" type="submit" disabled>{{ section.settings.submit_label | escape }}</button>
+      <p class="redemption-form__status" role="status" aria-live="polite" tabindex="-1"></p>
+      <noscript>請啟用 JavaScript 以提交申請。</noscript>
+    </form>
+  </redemption-form>
+</div>
+
+{% schema %}
+{
+  "name": "Cust Redemption Form",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "免費試用包申請" },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>請填寫完整收件資料，標示 * 的欄位為必填。</p>" },
+    { "type": "url", "id": "endpoint", "label": "Apps Script Web App URL", "info": "Use the deployed HTTPS /exec URL. Keep the Sheet ID and credentials in Apps Script only." },
+    { "type": "text", "id": "campaign", "label": "Campaign ID", "default": "ouiorganic-free-sample", "info": "Must match CAMPAIGN in Code.gs." },
+    { "type": "text", "id": "sample", "label": "Sample ID", "default": "free-sample", "info": "Must be included in SAMPLES in Code.gs." },
+    { "type": "text", "id": "consent_label", "label": "Required consent", "default": "我已閱讀隱私權政策，並同意為本次試用包申請及寄送使用上述資料。" },
+    { "type": "url", "id": "privacy_url", "label": "Privacy policy URL" },
+    { "type": "checkbox", "id": "show_marketing", "label": "Show optional marketing consent", "default": false },
+    { "type": "text", "id": "marketing_label", "label": "Marketing consent", "default": "我願意接收品牌優惠資訊（選填）。" },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "提交申請" },
+    { "type": "text", "id": "submitting_label", "label": "Submitting label", "default": "提交中…" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "申請已成功送出，謝謝！" },
+    { "type": "text", "id": "error_message", "label": "Connection error", "default": "尚未能確認提交結果，請保留資料並重試。如持續失敗，請聯絡客服。" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "form_width", "label": "Form width", "min": 400, "max": 1000, "step": 20, "unit": "px", "default": 720 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "Cust Redemption Form", "category": "Forms" }]
+}
+{% endschema %}

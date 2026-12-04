@@ -1,0 +1,35 @@
+.redemption-form {
+  display: block;
+  width: 100%;
+  max-width: var(--form-width, 720px);
+  margin-inline: auto;
+  padding-block: var(--form-padding-top, 48px) var(--form-padding-bottom, 48px);
+}
+.redemption-form h2 { margin-block: 0 16px; }
+.redemption-form__intro { margin-bottom: 24px; }
+.redemption-form__form { display: grid; gap: 20px; }
+.redemption-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.redemption-form__field { display: grid; gap: 8px; min-width: 0; }
+.redemption-form__field--wide { grid-column: 1 / -1; }
+.redemption-form__field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--color-input-text);
+  background: var(--color-input-background);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--style-border-radius-inputs, 4px);
+}
+.redemption-form__checkbox { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.redemption-form__checkbox input { flex: 0 0 auto; width: 18px; height: 18px; margin: 3px 0 0; accent-color: currentColor; }
+.redemption-form__checkbox a { text-decoration: underline; }
+.redemption-form__trap { display: none; }
+.redemption-form__submit { justify-self: start; min-width: 160px; }
+.redemption-form__status { margin: 0; overflow-wrap: anywhere; }
+.redemption-form__status:empty { display: none; }
+.redemption-form__status[data-error] { color: var(--color-error, #b42318); }
+@media screen and (max-width: 749px) {
+  .redemption-form__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .redemption-form__submit { width: 100%; }
+}
