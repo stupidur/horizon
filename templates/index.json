@@ -90,6 +90,29 @@
         "padding-block-end": 72
       }
     },
+    "cust_redemption_form_FMhkLQ": {
+      "type": "cust-redemption-form",
+      "name": "Cust Redemption Form",
+      "settings": {
+        "heading": "免費試用包申請",
+        "description": "<p>請填寫完整收件資料，標示 * 的欄位為必填。</p>",
+        "endpoint": "https://script.google.com/macros/s/AKfycbxBhnlYAxuYsS3PJ6xy4gVaCyHxegSEnzSChsXuNsSyXjJ0OGZWkX2nmRQSFJmzkR_ayg/exec",
+        "campaign": "ouiorganic-free-sample",
+        "sample": "free-sample",
+        "consent_label": "我已閱讀隱私權政策，並同意為本次試用包申請及寄送使用上述資料。",
+        "privacy_url": "",
+        "show_marketing": false,
+        "marketing_label": "我願意接收品牌優惠資訊（選填）。",
+        "submit_label": "提交申請",
+        "submitting_label": "提交中…",
+        "success_message": "申請已成功送出，謝謝！",
+        "error_message": "尚未能確認提交結果，請保留資料並重試。如持續失敗，請聯絡客服。",
+        "color_scheme": "",
+        "form_width": 720,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
     "test_merge_pr_BmXAtx": {
       "type": "test-merge-pr",
       "name": "Test Merge Pr",
@@ -295,6 +318,7 @@
   },
   "order": [
     "hero_jVaWmY",
+    "cust_redemption_form_FMhkLQ",
     "test_merge_pr_BmXAtx",
     "product_list_fa6P9H"
   ]
