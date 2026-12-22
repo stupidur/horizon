@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cust_free_trial_form_FmVwYy": {
+      "type": "cust-free-trial-form",
+      "name": "C-Free Trial Form",
+      "settings": {
+        "eyebrow": "立即填單兌換",
+        "heading": "玫瑰高光體驗三件組",
+        "description": "玫瑰面膜20mL×1＋玫瑰時光瓶3mL×1＋玫瑰活膚乳3mL×1",
+        "badge": "每人限兌換一次・數量有限，兌完為止",
+        "note": "<p>恕不與其他兌換活動重複領取，以現場實物為準。</p><p>OUI ORGANIC唯有機保留更改內容及終止之權利。</p>",
+        "choose_heading": "填單兌換資訊",
+        "choose_description": "選擇領取方式",
+        "product": "normal",
+        "online_title": "郵寄運費 NT$70",
+        "online_description": "若同時購買品牌正品商品且達免運門檻，即可免支付運費。",
+        "online_button": "前往結帳",
+        "store_title": "台北大直忠泰櫃位",
+        "store_address": "臺北市中山區金泰里樂群三路200號1樓",
+        "store_button": "前往填寫資料",
+        "marketing_text": "<p>請確認手機與電子郵件無誤，送出即同意加入會員並願意接收 OUI ORGANIC唯有機之行銷活動訊息。</p>",
+        "privacy_text": "<p>我已詳閱並同意本活動辦法及 OUI ORGANIC唯有機隱私權政策及網站使用條款。</p>",
+        "submit_text": "送出兌換登記",
+        "success_title": "已收到您的兌換登記",
+        "success_text": "<p>我們已將兌換通知信寄送至您的信箱，<br>請於門市營業時間前往指定櫃位，<br>出示信件畫面並提供登記資訊，供櫃位人員核對。</p>",
+        "login_message": "請先登入會員，再進行線上兌換。",
+        "login_label": "立即登入",
+        "claimed_message": "您已領取過本次試用組。",
+        "duplicate_message": "請檢查手機號碼或電子郵件是否已登記，每個手機號碼及電子郵件僅限使用一次，不可重複使用。",
+        "closed_message": "目前不在活動期間。",
+        "start_date": "2026-12-11",
+        "end_date": "2027-12-11",
+        "endpoint": "https://script.google.com/macros/s/AKfycbxlowODlhkrLpu3sFQqYb2nHafm-MzmlRFZGJRlydVmzUHjappZRYtw22RGcfpeEzGg/exec",
+        "store_hours": "<p>營業時間：日~四/11:00–21:30 五六/11:00–22:00</p>",
+        "back_label": "返回選擇領取方式",
+        "form_heading": "填單兌換資訊",
+        "name_label": "真實姓名",
+        "name_placeholder": "請輸入姓名",
+        "phone_label": "聯絡電話",
+        "phone_placeholder": "請輸入手機號碼",
+        "email_label": "電子郵件",
+        "email_placeholder": "請輸入電子郵件",
+        "date_label": "領取日期",
+        "date_placeholder": "請選擇領取日期",
+        "return_label": "返回活動頁",
+        "unavailable": "目前尚未開放線上兌換。"
+      }
+    }
+  },
+  "order": [
+    "cust_free_trial_form_FmVwYy"
+  ]
+}

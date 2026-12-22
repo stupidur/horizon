@@ -1,0 +1,433 @@
+{{ 'cust-free-trial-form.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cust-free-trial-form.js' | asset_url }}" defer></script>
+
+{% capture store_details %}
+  <p>{{ section.settings.store_address | escape }}</p>
+  {% if section.settings.store_hours != blank %}
+    <div class="cust-free-trial-form__hours">{{ section.settings.store_hours }}</div>
+  {% endif %}
+{% endcapture %}
+
+<section
+  id="free-trial-form"
+  class="cust-free-trial-form"
+  data-trial-form
+  data-duplicate="{{ section.settings.duplicate_message | escape }}"
+  data-login-prompt="{{ section.settings.login_message | escape }}"
+  data-root="{{ routes.root_url }}"
+  data-endpoint="{{ section.settings.endpoint | escape }}"
+  data-start="{{ section.settings.start_date | escape }}"
+  data-end="{{ section.settings.end_date | escape }}"
+>
+  <div class="cust-free-trial-form__inner">
+    <header data-intro class="cust-free-trial-form__intro">
+      <p class="cust-free-trial-form__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="cust-free-trial-form__heading">{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.description | escape }}</p>
+      <p class="cust-free-trial-form__badge">{{ section.settings.badge | escape }}</p>
+    </header>
+    {% if customer.tags contains 'free-trial-redeemed' %}
+      <p class="cust-free-trial-form__center" role="status">{{ section.settings.claimed_message | escape }}</p>
+    {% else %}
+      <p data-closed class="cust-free-trial-form__center" role="status" hidden>{{ section.settings.closed_message | escape }}</p>
+      <div data-view="choices" hidden>
+        <h3 class="cust-free-trial-form__subheading">{{ section.settings.choose_heading | escape }}</h3>
+        <p class="cust-free-trial-form__center">{{ section.settings.choose_description | escape }}</p>
+        <div class="cust-free-trial-form__choices">
+          <div class="cust-free-trial-form__card">
+            <label class="cust-free-trial-form__option">
+              <input type="radio" name="TrialMethod-{{ section.id }}" value="shipping">
+              {{ section.settings.online_title | escape }}
+            </label>
+            <p>{{ section.settings.online_description | escape }}</p>
+            {% assign trial_product = section.settings.product %}
+            {% if trial_product != blank %}
+              {% if trial_product.has_only_default_variant %}
+                <input type="hidden" data-variant value="{{ trial_product.selected_or_first_available_variant.id }}">
+              {% else %}
+                <label for="TrialVariant-{{ section.id }}">選擇規格</label>
+                <select id="TrialVariant-{{ section.id }}" data-variant>
+                  {% for variant in trial_product.variants %}
+                    <option
+                      value="{{ variant.id }}"
+                      {% unless variant.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      {{ variant.title | escape -}}
+                      {%- unless variant.available %} — 售罄{% endunless %}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+              <button
+                type="button"
+                class="cust-free-trial-form__button"
+                data-checkout data-product-id="{{ trial_product.id }}"
+                {% unless trial_product.available %}
+                  disabled
+                {% endunless %}
+              >
+                {{ section.settings.online_button | escape }}
+              </button>
+            {% else %}
+              <p>{{ section.settings.unavailable | escape }}</p>
+            {% endif %}
+          </div>
+          <div class="cust-free-trial-form__card">
+            <label class="cust-free-trial-form__option">
+              <input type="radio" name="TrialMethod-{{ section.id }}" value="pickup">
+              {{ section.settings.store_title | escape }}
+            </label>
+            {{ store_details }}
+            <button type="button" class="cust-free-trial-form__button" data-open>
+              {{ section.settings.store_button | escape }}
+            </button>
+          </div>
+        </div>
+        <p class="cust-free-trial-form__message" role="status" aria-live="polite" data-online-message></p>
+        {% unless customer %}
+          <a data-login hidden href="{{ routes.storefront_login_url | default: routes.account_login_url | escape }}">{{ section.settings.login_label | escape }}</a>
+        {% endunless %}
+        <div class="cust-free-trial-form__note">{{ section.settings.note }}</div>
+      </div>
+      <div class="cust-free-trial-form__panel" data-view="form" hidden>
+        <button type="button" class="cust-free-trial-form__back" data-back>‹ {{ section.settings.back_label | escape }}</button>
+        <h3 class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
+          {{ section.settings.store_title | escape }}
+        </h3>
+        {{ store_details }}
+        <p class="cust-free-trial-form__badge">{{ section.settings.form_heading | escape }}</p>
+        <form data-form novalidate>
+          <div class="cust-free-trial-form__fields">
+            <label>
+              {{ section.settings.name_label | escape }}
+              <input type="text" name="name" autocomplete="name" required maxlength="100"
+                placeholder="{{ section.settings.name_placeholder | escape }}">
+            </label>
+            <label>
+              {{ section.settings.phone_label | escape }}
+              <input type="tel" name="phone" autocomplete="tel" required maxlength="30"
+                placeholder="{{ section.settings.phone_placeholder | escape }}">
+            </label>
+            <label>
+              {{ section.settings.email_label | escape }}
+              <input type="email" name="email" autocomplete="email" required maxlength="254"
+                placeholder="{{ section.settings.email_placeholder | escape }}">
+            </label>
+            <label>
+              {{ section.settings.date_label | escape }}
+              <span class="cust-free-trial-form__date">
+                <input name="pickup_date" type="date" required>
+                <span aria-hidden="true">{{ section.settings.date_placeholder | escape }}</span>
+              </span>
+            </label>
+          </div>
+          <div class="cust-free-trial-form__consents">
+            <label
+              ><input name="marketing_consent" type="checkbox">
+              <span>{{ section.settings.marketing_text }}</span></label
+            >
+            <label
+              ><input name="privacy_consent" type="checkbox" required>
+              <span>{{ section.settings.privacy_text }}</span></label
+            >
+          </div>
+          <p class="cust-free-trial-form__message" role="status" aria-live="polite" data-message></p>
+          <button class="cust-free-trial-form__button" type="submit">{{ section.settings.submit_text | escape }}</button>
+        </form>
+      </div>
+      <div class="cust-free-trial-form__panel cust-free-trial-form__success" data-view="success" hidden tabindex="-1">
+        <span class="cust-free-trial-form__check" aria-hidden="true"></span>
+        <h3 class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
+          {{ section.settings.success_title | escape }}
+        </h3>
+        <p class="cust-free-trial-form__confirmation">{{ section.settings.success_text }}</p>
+        <div class="cust-free-trial-form__location">
+          <strong>{{ section.settings.store_title | escape }}</strong>
+          {{ store_details }}
+        </div>
+        <button type="button" class="cust-free-trial-form__button" data-back>{{ section.settings.return_label | escape }}</button>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "C-Free Trial Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Start date",
+      "info": "Use YYYY-MM-DD to match the Google Apps Script settings."
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "info": "Use YYYY-MM-DD to match the Google Apps Script settings."
+    },
+    {
+      "type": "url",
+      "id": "endpoint",
+      "label": "Google Apps Script web app URL",
+      "info": "Use the deployed web app URL ending in /exec."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Trial product"
+    },
+    {
+      "type": "header",
+      "content": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "立即填單兌換"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "玫瑰高光體驗三件組"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Product description",
+      "default": "玫瑰面膜20mL×1＋玫瑰時光瓶3mL×1＋玫瑰活膚乳3mL×1"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Offer badge",
+      "default": "每人限兌換一次・數量有限，兌完為止"
+    },
+    {
+      "type": "text",
+      "id": "choose_heading",
+      "label": "Choose heading",
+      "default": "填單兌換資訊"
+    },
+    {
+      "type": "text",
+      "id": "choose_description",
+      "label": "Choose description",
+      "default": "選擇領取方式"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Terms and notes",
+      "default": "<p>恕不與其他兌換活動重複領取，以現場實物為準。</p><p>OUI ORGANIC唯有機保留更改內容及終止之權利。</p>"
+    },
+    {
+      "type": "header",
+      "content": "Shipping and checkout"
+    },
+    {
+      "type": "text",
+      "id": "online_title",
+      "label": "Title",
+      "default": "郵寄運費 NT$70"
+    },
+    {
+      "type": "text",
+      "id": "online_description",
+      "label": "Shipping details",
+      "default": "若同時購買品牌正品商品且達免運門檻，即可免支付運費。"
+    },
+    {
+      "type": "text",
+      "id": "online_button",
+      "label": "Checkout button label",
+      "default": "前往結帳"
+    },
+    {
+      "type": "text",
+      "id": "unavailable",
+      "label": "Unavailable message",
+      "default": "目前尚未開放線上兌換。"
+    },
+    {
+      "type": "header",
+      "content": "In-store pickup"
+    },
+    {
+      "type": "text",
+      "id": "store_title",
+      "label": "Store name",
+      "default": "台北大直忠泰櫃位"
+    },
+    {
+      "type": "text",
+      "id": "store_address",
+      "label": "Store address",
+      "default": "臺北市中山區金泰里樂群三路200號1樓"
+    },
+    {
+      "type": "richtext",
+      "id": "store_hours",
+      "label": "Opening hours",
+      "default": "<p>營業時間：日~四/11:00–21:30 五六/11:00–22:00</p>"
+    },
+    {
+      "type": "text",
+      "id": "store_button",
+      "label": "Registration button label",
+      "default": "前往填寫資料"
+    },
+    {
+      "type": "header",
+      "content": "Registration form"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Back to options label",
+      "default": "返回選擇領取方式"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "填單兌換資訊"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "真實姓名"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "請輸入姓名"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "聯絡電話"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "請輸入手機號碼"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "電子郵件"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "請輸入電子郵件"
+    },
+    {
+      "type": "text",
+      "id": "date_label",
+      "label": "Pickup date label",
+      "default": "領取日期"
+    },
+    {
+      "type": "text",
+      "id": "date_placeholder",
+      "label": "Pickup date placeholder",
+      "default": "請選擇領取日期"
+    },
+    {
+      "type": "header",
+      "content": "Consent and submission"
+    },
+    {
+      "type": "richtext",
+      "id": "marketing_text",
+      "label": "Email marketing consent",
+      "default": "<p>請確認手機與電子郵件無誤，送出即同意加入會員並願意接收 OUI ORGANIC唯有機之行銷活動訊息。</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "privacy_text",
+      "label": "Privacy consent",
+      "default": "<p>我已詳閱並同意本活動辦法及 OUI ORGANIC唯有機隱私權政策及網站使用條款。</p>"
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "Submit button label",
+      "default": "送出兌換登記"
+    },
+    {
+      "type": "header",
+      "content": "Confirmation"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Heading",
+      "default": "已收到您的兌換登記"
+    },
+    {
+      "type": "richtext",
+      "id": "success_text",
+      "label": "Message",
+      "default": "<p>我們已將兌換通知信寄送至您的信箱，<br>請於門市營業時間前往指定櫃位，<br>出示信件畫面並提供登記資訊，供櫃位人員核對。</p>"
+    },
+    {
+      "type": "text",
+      "id": "return_label",
+      "label": "Return button label",
+      "default": "返回活動頁"
+    },
+    {
+      "type": "header",
+      "content": "Redemption messages"
+    },
+    {
+      "type": "text",
+      "id": "login_message",
+      "label": "Sign-in prompt",
+      "default": "請先登入會員，再進行線上兌換。"
+    },
+    {
+      "type": "text",
+      "id": "login_label",
+      "label": "Sign-in link",
+      "default": "立即登入"
+    },
+    {
+      "type": "text",
+      "id": "claimed_message",
+      "label": "Already redeemed message",
+      "default": "您已領取過本次試用組。"
+    },
+    {
+      "type": "text",
+      "id": "duplicate_message",
+      "label": "Duplicate email or phone message",
+      "default": "請檢查手機號碼或電子郵件是否已登記，每個手機號碼及電子郵件僅限使用一次，不可重複使用。"
+    },
+    {
+      "type": "text",
+      "id": "closed_message",
+      "label": "Outside campaign dates message",
+      "default": "目前不在活動期間。"
+    }
+  ],
+  "presets": [
+    {
+      "name": "C-Free Trial Form"
+    }
+  ]
+}
+{% endschema %}

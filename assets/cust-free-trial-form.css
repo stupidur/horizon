@@ -1,0 +1,339 @@
+.cust-free-trial-form {
+  --trial-text: #49382c;
+  --trial-brown: #624733;
+  --trial-rose: #963e49;
+  --trial-option-text: #5a4234;
+  --trial-placeholder: #796e68;
+  --trial-background: #f5e5db;
+  --trial-glow: #fff9e8;
+  --trial-transparent: transparent;
+  --trial-cream: #fffbf0;
+  --trial-border: #d7c8b9;
+  --trial-divider: #c6ab8e;
+  --trial-badge: #f1e1c9;
+  --trial-badge-border: #dec8ac;
+  --trial-form-badge: #f3e4d0;
+  --trial-selected-border: #926d42;
+  --trial-radio: #805d36;
+  --trial-input-bg: #fff;
+  --trial-checkbox-border: #b39e86;
+  --trial-control-accent: #805c34;
+  --trial-control-mark: #fff;
+  --trial-button: #805c34;
+  --trial-button-text: #fff;
+  --trial-button-hover: #694829;
+  --trial-submit: #927144;
+  --trial-return: #997c55;
+  --trial-location: #f6efe3;
+  --trial-check-border: #b09163;
+  --trial-check-bg: #f2e4cf;
+  --trial-check-mark: #795a39;
+
+  padding: 100px 32px;
+  background: radial-gradient(ellipse 460px 240px at 50% 220px, var(--trial-glow), var(--trial-transparent)), var(--trial-background);
+  color: var(--trial-text);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cust-free-trial-form *, .cust-free-trial-form *::before, .cust-free-trial-form *::after { box-sizing: border-box; }
+.cust-free-trial-form [hidden] { display: none !important; }
+.cust-free-trial-form :is(p, h2, h3, form, button, input, select) {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+.cust-free-trial-form :is(p, h2, h3, form) {
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.cust-free-trial-form :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--trial-rose);
+  outline-offset: 3px;
+}
+.cust-free-trial-form:has(.cust-free-trial-form__panel:not([hidden])) {
+  background: var(--trial-background);
+  padding-block: 27px;
+}
+.cust-free-trial-form .cust-free-trial-form__inner { max-width: 950px; margin: auto; }
+.cust-free-trial-form .cust-free-trial-form__intro {
+  font-size: 24px;
+  margin-bottom: 32px;
+}
+.cust-free-trial-form .cust-free-trial-form__intro::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 0 auto 26px;
+  background: var(--trial-divider);
+}
+.cust-free-trial-form .cust-free-trial-form__eyebrow { line-height: 1.35; font-size: 36px; font-weight: 700; color: var(--trial-brown); }
+.cust-free-trial-form .cust-free-trial-form__heading {
+  font-size: 48px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--trial-rose);
+  margin: 4px 0 10px;
+}
+.cust-free-trial-form .cust-free-trial-form__badge {
+  width: min(100%, 412px);
+  margin: 18px auto 0;
+  padding: 8px 12px;
+  border-radius: 40px;
+  background: var(--trial-badge);
+  border: 1px solid var(--trial-badge-border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--trial-brown);
+}
+.cust-free-trial-form .cust-free-trial-form__subheading { font-size: 29px; font-weight: 700; color: var(--trial-brown); }
+.cust-free-trial-form .cust-free-trial-form__center { font-size: 21px; }
+.cust-free-trial-form .cust-free-trial-form__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 908px;
+  margin: 12px auto 0;
+}
+.cust-free-trial-form .cust-free-trial-form__card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--trial-cream);
+  border: 1px solid var(--trial-border);
+  border-radius: 8px;
+  padding: 12px 15px 11px;
+  min-height: 204px;
+  font-size: 14px;
+  gap: 5px;
+}
+.cust-free-trial-form .cust-free-trial-form__card:has(:checked) { border-color: var(--trial-selected-border); }
+.cust-free-trial-form .cust-free-trial-form__option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--trial-option-text);
+  cursor: pointer;
+}
+.cust-free-trial-form input[type="radio"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--trial-radio);
+}
+.cust-free-trial-form .cust-free-trial-form__button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 45px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 5px;
+  background: var(--trial-button);
+  color: var(--trial-button-text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cust-free-trial-form .cust-free-trial-form__button:not(:disabled):hover { background: var(--trial-button-hover); }
+.cust-free-trial-form button:disabled { opacity: .6; cursor: not-allowed; }
+.cust-free-trial-form .cust-free-trial-form__note { margin-top: 29px; font-family: inherit; font-style: inherit; font-size: 14px; font-weight: 700; line-height: 1.8; }
+.cust-free-trial-form .cust-free-trial-form__message:not(:empty) { color: var(--trial-rose); margin-top: 16px; }
+.cust-free-trial-form [data-login] { color: var(--trial-rose); text-decoration: underline; }
+
+.cust-free-trial-form .cust-free-trial-form__panel {
+  padding: 22px 45px 57px;
+  background: var(--trial-cream);
+  border: 1px solid var(--trial-border);
+  border-radius: 18px;
+  font-size: 18px;
+  scroll-margin-top: 100px;
+}
+.cust-free-trial-form .cust-free-trial-form__back {
+  display: block;
+  font-size: 17px;
+  background: var(--trial-transparent);
+  color: var(--trial-rose);
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+.cust-free-trial-form .cust-free-trial-form__heading--small { font-size: 39px; margin: 18px 0 3px; }
+.cust-free-trial-form .cust-free-trial-form__hours { font-size: .93em; }
+.cust-free-trial-form .cust-free-trial-form__panel .cust-free-trial-form__hours { margin-top: 4px; }
+.cust-free-trial-form .cust-free-trial-form__panel .cust-free-trial-form__badge {
+  border: 0;
+  background: var(--trial-form-badge);
+  max-width: 272px;
+  margin: 46px auto 17px;
+  font-size: 23px;
+  padding: 4px 12px;
+}
+.cust-free-trial-form .cust-free-trial-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 26px;
+  text-align: left;
+  color: var(--trial-brown);
+  font-weight: 700;
+}
+.cust-free-trial-form .cust-free-trial-form__fields input, .cust-free-trial-form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  margin-top: 2px;
+  padding: 0 15px;
+  border: 1px solid var(--trial-border);
+  border-radius: 6px;
+  background: var(--trial-input-bg);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--trial-text);
+}
+.cust-free-trial-form .cust-free-trial-form__fields input::placeholder { color: var(--trial-placeholder); opacity: 1; }
+.cust-free-trial-form .cust-free-trial-form__date {
+  display: block;
+  position: relative;
+  font-size: 16px;
+  font-weight: 400;
+}
+.cust-free-trial-form .cust-free-trial-form__date span {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  align-items: center;
+  padding-inline: 15px;
+  background: var(--trial-input-bg);
+  border-radius: 5px;
+  color: var(--trial-placeholder);
+  pointer-events: none;
+}
+.cust-free-trial-form .cust-free-trial-form__date span::after {
+  content: "";
+  margin-left: auto;
+  margin-right: 8px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--trial-control-accent);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.cust-free-trial-form .cust-free-trial-form__date input:is(:valid, :focus, :out-of-range) + span { display: none; }
+.cust-free-trial-form .cust-free-trial-form__consents {
+  display: grid;
+  gap: 18px;
+  margin-top: 52px;
+  max-width: 485px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.cust-free-trial-form .cust-free-trial-form__consents label { display: flex; gap: 12px; cursor: pointer; }
+.cust-free-trial-form input[type="checkbox"] {
+  appearance: none;
+  width: 19px;
+  height: 18px;
+  flex: none;
+  background: var(--trial-input-bg);
+  border: 1px solid var(--trial-checkbox-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cust-free-trial-form input[type="checkbox"]:checked { background: var(--trial-control-accent); }
+.cust-free-trial-form input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 11px;
+  margin: 1px auto;
+  border: solid var(--trial-control-mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cust-free-trial-form .cust-free-trial-form__panel .cust-free-trial-form__button {
+  margin-top: 72px;
+  min-height: 52px;
+  font-size: 21px;
+  background: var(--trial-submit);
+}
+
+.cust-free-trial-form .cust-free-trial-form__success { padding-block: 40px 22px; }
+.cust-free-trial-form .cust-free-trial-form__check {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+  border: 1px solid var(--trial-check-border);
+  border-radius: 50%;
+  background-color: var(--trial-check-bg);
+}
+.cust-free-trial-form .cust-free-trial-form__check::before {
+  content: "";
+  width: 9px;
+  height: 17px;
+  border: solid var(--trial-check-mark);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.cust-free-trial-form .cust-free-trial-form__success .cust-free-trial-form__heading { font-size: 42px; margin: 12px 0 15px; }
+.cust-free-trial-form .cust-free-trial-form__confirmation { line-height: 26px; text-wrap: balance; }
+.cust-free-trial-form .cust-free-trial-form__location {
+  max-width: 570px;
+  margin: 40px auto 0;
+  min-height: 143px;
+  background: var(--trial-location);
+  border-radius: 9px;
+  padding: 14px 10px;
+  font-size: 16px;
+}
+.cust-free-trial-form .cust-free-trial-form__location strong { display: block; font-size: 20px; color: var(--trial-brown); }
+.cust-free-trial-form .cust-free-trial-form__success .cust-free-trial-form__button {
+  max-width: 570px;
+  margin: 35px auto 0;
+  min-height: 58px;
+  background: var(--trial-return);
+}
+
+@media (max-width: 749px) {
+  .cust-free-trial-form {
+    padding: 54px 14px;
+    background-size: 100% 100%;
+  }
+
+  .cust-free-trial-form:has(.cust-free-trial-form__panel:not([hidden])) { padding-block: 14px; }
+  .cust-free-trial-form .cust-free-trial-form__intro { font-size: 16px; text-wrap: balance; }
+  .cust-free-trial-form .cust-free-trial-form__eyebrow { font-size: 24px; }
+  .cust-free-trial-form .cust-free-trial-form__heading { font-size: clamp(26px, 7vw, 33px); }
+  .cust-free-trial-form .cust-free-trial-form__badge { width: fit-content; padding: 8px 18px; font-size: 14px; }
+  .cust-free-trial-form .cust-free-trial-form__subheading { font-size: 23px; }
+  .cust-free-trial-form .cust-free-trial-form__center { font-size: 17px; }
+  .cust-free-trial-form .cust-free-trial-form__choices, .cust-free-trial-form .cust-free-trial-form__fields { grid-template-columns: minmax(0, 1fr); }
+  .cust-free-trial-form .cust-free-trial-form__choices { gap: 14px; }
+  .cust-free-trial-form .cust-free-trial-form__card { min-height: 170px; }
+  .cust-free-trial-form .cust-free-trial-form__panel { padding: 33px 20px 46px; font-size: 16px; }
+  .cust-free-trial-form .cust-free-trial-form__heading--small { margin: 26px 0 5px; font-size: clamp(24px, 6.5vw, 31px); }
+  .cust-free-trial-form .cust-free-trial-form__panel .cust-free-trial-form__badge { width: 100%; }
+  .cust-free-trial-form .cust-free-trial-form__fields { gap: 4px; font-size: 18px; }
+  .cust-free-trial-form .cust-free-trial-form__consents { margin-top: 2px; max-width: 325px; gap: 15px; font-size: 15px; }
+  .cust-free-trial-form .cust-free-trial-form__panel .cust-free-trial-form__button { margin-top: 80px; }
+  .cust-free-trial-form .cust-free-trial-form__success { padding-block: 51px 22px; }
+  .cust-free-trial-form .cust-free-trial-form__success .cust-free-trial-form__heading { font-size: clamp(22px, 6vw, 29px); margin: 22px 0 18px; }
+  .cust-free-trial-form .cust-free-trial-form__confirmation { max-width: 19em; margin-inline: auto; }
+  .cust-free-trial-form .cust-free-trial-form__location { margin-top: 26px; font-size: 15px; }
+  .cust-free-trial-form .cust-free-trial-form__success .cust-free-trial-form__button { margin-top: 23px; }
+}
