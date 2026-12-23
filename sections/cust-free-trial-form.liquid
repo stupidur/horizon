@@ -2,14 +2,14 @@
 <script src="{{ 'cust-free-trial-form.js' | asset_url }}" defer></script>
 
 {% capture store_details %}
-  <p>{{ section.settings.store_address | escape }}</p>
+  <p class="cust-free-trial-form__address">{{ section.settings.store_address | escape }}</p>
   {% if section.settings.store_hours != blank %}
     <div class="cust-free-trial-form__hours">{{ section.settings.store_hours }}</div>
   {% endif %}
 {% endcapture %}
 
 <section
-  id="free-trial-form"
+  id="{{ section.settings.anchor_id | escape }}"
   class="cust-free-trial-form"
   data-trial-form
   data-duplicate="{{ section.settings.duplicate_message | escape }}"
@@ -23,7 +23,7 @@
     <header data-intro class="cust-free-trial-form__intro">
       <p class="cust-free-trial-form__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       <h2 class="cust-free-trial-form__heading">{{ section.settings.heading | escape }}</h2>
-      <p>{{ section.settings.description | escape }}</p>
+      <p class="cust-free-trial-form__description">{{ section.settings.description | escape }}</p>
       <p class="cust-free-trial-form__badge">{{ section.settings.badge | escape }}</p>
     </header>
     {% if customer.tags contains 'free-trial-redeemed' %}
@@ -31,7 +31,7 @@
     {% else %}
       <p data-closed class="cust-free-trial-form__center" role="status" hidden>{{ section.settings.closed_message | escape }}</p>
       <div data-view="choices" hidden>
-        <h3 class="cust-free-trial-form__subheading">{{ section.settings.choose_heading | escape }}</h3>
+        <p class="cust-free-trial-form__subheading">{{ section.settings.choose_heading | escape }}</p>
         <p class="cust-free-trial-form__center">{{ section.settings.choose_description | escape }}</p>
         <div class="cust-free-trial-form__choices">
           <div class="cust-free-trial-form__card">
@@ -74,7 +74,7 @@
               <p>{{ section.settings.unavailable | escape }}</p>
             {% endif %}
           </div>
-          <div class="cust-free-trial-form__card">
+          <div class="cust-free-trial-form__card cust-free-trial-form__card--store">
             <label class="cust-free-trial-form__option">
               <input type="radio" name="TrialMethod-{{ section.id }}" value="pickup">
               {{ section.settings.store_title | escape }}
@@ -93,9 +93,9 @@
       </div>
       <div class="cust-free-trial-form__panel" data-view="form" hidden>
         <button type="button" class="cust-free-trial-form__back" data-back>‹ {{ section.settings.back_label | escape }}</button>
-        <h3 class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
+        <p class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
           {{ section.settings.store_title | escape }}
-        </h3>
+        </p>
         {{ store_details }}
         <p class="cust-free-trial-form__badge">{{ section.settings.form_heading | escape }}</p>
         <form data-form novalidate>
@@ -139,10 +139,10 @@
       </div>
       <div class="cust-free-trial-form__panel cust-free-trial-form__success" data-view="success" hidden tabindex="-1">
         <span class="cust-free-trial-form__check" aria-hidden="true"></span>
-        <h3 class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
+        <p class="cust-free-trial-form__heading cust-free-trial-form__heading--small">
           {{ section.settings.success_title | escape }}
-        </h3>
-        <p class="cust-free-trial-form__confirmation">{{ section.settings.success_text }}</p>
+        </p>
+        <div class="cust-free-trial-form__confirmation">{{ section.settings.success_text }}</div>
         <div class="cust-free-trial-form__location">
           <strong>{{ section.settings.store_title | escape }}</strong>
           {{ store_details }}
@@ -156,6 +156,13 @@
 {
   "name": "C-Free Trial Form",
   "settings": [
+    { 
+      "type": "text", 
+      "id": "anchor_id", 
+      "label": "Anchor target ID", 
+      "default": "free-trial-form", 
+      "info": "Enter the target element ID, without #." 
+    },
     {
       "type": "text",
       "id": "start_date",
