@@ -125,7 +125,7 @@
           </div>
           <div class="cust-free-trial-form__consents">
             <label
-              ><input name="marketing_consent" type="checkbox">
+              ><input name="marketing_consent" type="checkbox" required>
               <span>{{ section.settings.marketing_text }}</span></label
             >
             <label
@@ -359,7 +359,7 @@
     {
       "type": "richtext",
       "id": "marketing_text",
-      "label": "Email marketing consent",
+      "label": "Email marketing consent (required)",
       "default": "<p>請確認手機與電子郵件無誤，送出即同意加入會員並願意接收 OUI ORGANIC唯有機之行銷活動訊息。</p>"
     },
     {
@@ -388,7 +388,7 @@
       "type": "richtext",
       "id": "success_text",
       "label": "Message",
-      "default": "<p>我們已將兌換通知信寄送至您的信箱，<br>請於門市營業時間前往指定櫃位，<br>出示信件畫面並提供登記資訊，供櫃位人員核對。</p>"
+      "default": "<p>請保留此畫面，並於預約日期前往指定櫃位，<br>提供登記資訊，供櫃位人員核對。</p>"
     },
     {
       "type": "text",
